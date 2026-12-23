@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""gerar_thumb.py : gera thumbnail padronizada 1080x1920 (9:16) para Shorts/Reels/TikTok.
+"""gerar_thumb.py : gera thumbnail padronizada 1080x1920 (9:16) com TODO conteudo dentro da area segura 4:5 (Y=285..1635).
 
 Uso:
-  python gerar_thumb.py <frame.jpg|video.mp4> <saida_thumb.png> --linha1 "1 PALAVRA ERRADA" --linha2 "VIROU GUERRA!" [--tempo 21.8]
+  python gerar_thumb.py <frame.jpg|video.mp4> <saida_thumb.png> --linha1 "1 PALAVRA ERRADA" --linha2 "VIROU GUERRA!" [--tempo 21.8] [--pos baixo|topo]
 """
 import argparse, os, subprocess, sys, tempfile
 import cv2, numpy as np, skia
@@ -13,6 +13,7 @@ if MOTOR not in sys.path:
 import fontes
 
 W, H = 1080, 1920
+# Area segura 4:5 (1080x1350 centralizado em 1080x1920): Y = 285 .. 1635
 
 def hx(h, a=1.0):
     h = h.lstrip('#')
@@ -35,7 +36,6 @@ def extrai_frame(src, tempo=None):
 
 def realca_foto(bgr):
     img = cv2.resize(bgr, (W, H), interpolation=cv2.INTER_CUBIC)
-    # Leve contraste + saturacao + nitidez para brilhar no feed pequeno do celular
     hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV).astype(np.float32)
     hsv[..., 1] = np.clip(hsv[..., 1] * 1.15, 0, 255)
     hsv[..., 2] = np.clip(hsv[..., 2] * 1.04, 0, 255)
@@ -44,28 +44,25 @@ def realca_foto(bgr):
     img = cv2.addWeighted(img, 1.25, blur, -0.25, 0)
     return cv2.cvtColor(img, cv2.COLOR_BGR2RGBA)
 
-def desenha_texto(c, txt, y, tf, tam_max, cores, borda='#140D18'):
+def desenha_texto(c, txt, y, tf, tam_max, cores, borda='#140D18', larg_max=880.0):
     txt = txt.upper()
     ft = skia.Font(tf, tam_max)
     w = ft.measureText(txt)
-    if w > 960:
-        tam_max = tam_max * (960.0 / w)
+    if w > larg_max:
+        tam_max = tam_max * (larg_max / w)
         ft = skia.Font(tf, tam_max)
         w = ft.measureText(txt)
     x = (W - w) / 2.0
     blob = skia.TextBlob.MakeFromString(txt, ft)
 
-    # Sombra projetada forte para leitura em miniatura
-    sh = skia.Paint(AntiAlias=True, Color=hx('#0A060E', .85))
+    sh = skia.Paint(AntiAlias=True, Color=hx('#0A060E', .88))
     sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 14))
     c.drawTextBlob(blob, x, y + 12, sh)
 
-    # Contorno grosso escuro
     st = skia.Paint(AntiAlias=True, Color=hx(borda), Style=skia.Paint.kStroke_Style,
-                    StrokeWidth=tam_max * .18, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
+                    StrokeWidth=tam_max * .19, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
     c.drawTextBlob(blob, x, y, st)
 
-    # Preenchimento (solido ou degrade vertical vibrante)
     if isinstance(cores, (list, tuple)):
         grad = skia.GradientShader.MakeLinear([skia.Point(0, y - tam_max * .85), skia.Point(0, y + 10)],
                                               [hx(k) for k in cores])
@@ -75,26 +72,31 @@ def desenha_texto(c, txt, y, tf, tam_max, cores, borda='#140D18'):
     c.drawTextBlob(blob, x, y, fl)
     return tam_max
 
-def gerar(src, saida, linha1, linha2='', tempo=None):
+def gerar(src, saida, linha1, linha2='', tempo=None, pos='baixo'):
     rgba = realca_foto(extrai_frame(src, tempo))
     surf = skia.Surface(W, H)
     c = surf.getCanvas()
     c.drawImage(skia.Image.fromarray(rgba, colorType=skia.kRGBA_8888_ColorType), 0, 0)
 
-    # Degrade escuro sutil no topo e rodape para destacar a headline sem escurecer o personagem no centro
-    top_g = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, 620)], [hx('#0E0814', .76), hx('#0E0814', 0)])
-    c.drawRect(skia.Rect.MakeLTRB(0, 0, W, 620), skia.Paint(Shader=top_g))
-    bot_g = skia.GradientShader.MakeLinear([skia.Point(0, H - 360), skia.Point(0, H)], [hx('#0E0814', 0), hx('#0E0814', .52)])
-    c.drawRect(skia.Rect.MakeLTRB(0, H - 360, W, H), skia.Paint(Shader=bot_g))
-
     tf = fontes.skia_letreiro()
-    desenha_texto(c, linha1, 235, tf, 114, '#FFFFFF')
-    if linha2:
-        desenha_texto(c, linha2, 375, tf, 138, ['#FFF275', '#FFC824', '#FF7A18'])
+    if pos == 'topo':
+        # Dentro da margem segura 4:5 (Y=285..1635) com folga do icone superior direito
+        top_g = skia.GradientShader.MakeLinear([skia.Point(0, 220), skia.Point(0, 700)], [hx('#0E0814', .78), hx('#0E0814', 0)])
+        c.drawRect(skia.Rect.MakeLTRB(0, 0, W, 700), skia.Paint(Shader=top_g))
+        desenha_texto(c, linha1, 415, tf, 96, '#FFFFFF', larg_max=820.0)
+        if linha2:
+            desenha_texto(c, linha2, 535, tf, 118, ['#FFF275', '#FFC824', '#FF7A18'], larg_max=840.0)
+    else:
+        # Padrao recomendado: parte inferior da zona segura 4:5 (Y=1390 / 1525 — 100% visivel no feed 4:5 e livre do rosto/coroa!)
+        bot_g = skia.GradientShader.MakeLinear([skia.Point(0, 1140), skia.Point(0, 1740)], [hx('#0E0814', 0), hx('#0E0814', .86)])
+        c.drawRect(skia.Rect.MakeLTRB(0, 1140, W, H), skia.Paint(Shader=bot_g))
+        desenha_texto(c, linha1, 1390, tf, 102, '#FFFFFF', larg_max=880.0)
+        if linha2:
+            desenha_texto(c, linha2, 1525, tf, 128, ['#FFF275', '#FFC824', '#FF7A18'], larg_max=880.0)
 
     os.makedirs(os.path.dirname(os.path.abspath(saida)), exist_ok=True)
     surf.makeImageSnapshot().save(saida, skia.kPNG)
-    print('Thumbnail salva:', saida)
+    print('Thumbnail (4:5 safe) salva:', saida)
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
@@ -103,5 +105,6 @@ if __name__ == '__main__':
     p.add_argument('--linha1', required=True, help='Linha 1 da headline (branca)')
     p.add_argument('--linha2', default='', help='Linha 2 da headline (amarelo/laranja)')
     p.add_argument('--tempo', type=float, default=None, help='Segundo do video (se src for .mp4)')
+    p.add_argument('--pos', default='baixo', choices=('baixo', 'topo'), help='Posicao dentro da zona segura 4:5')
     a = p.parse_args()
-    gerar(a.src, a.saida, a.linha1, a.linha2, a.tempo)
+    gerar(a.src, a.saida, a.linha1, a.linha2, a.tempo, a.pos)
