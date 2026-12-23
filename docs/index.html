@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Histórias em Código — DarkClips Pro (Skill &amp; Passo a Passo)</title>
+<meta name="description" content="Passo a passo completo com botão de copiar para criar Shorts animados 2D em mundo 3D com Blender 5, ElevenLabs, thumbnail 4:5 e publicação automática.">
+<style>
+:root{--azul:#1f55e6;--fundo:#0b1a4a;--fundo2:#12309a;--papel:#fff;--tinta:#14204a;--fraco:#5b678f;--linha:#dbe2f5;--laranja:#f2622b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:#f3f6ff}
+header{background:linear-gradient(160deg,var(--azul),var(--fundo2) 55%,var(--fundo));color:#fff;padding:56px 20px 44px}
+.w{max-width:840px;margin:0 auto}h1{font-size:clamp(30px,6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}header p{margin:0;max-width:62ch;color:#dbe6ff}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}nav a{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:10px;padding:10px 16px;font-weight:600}nav a:first-child{background:#fff;color:var(--fundo2);border-color:#fff}
+main.w{max-width:860px;padding:12px 20px 64px}h2{font-size:25px;letter-spacing:-.01em;margin:46px 0 14px;text-wrap:balance}h2 span{color:var(--azul)}
+.p{background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:18px 20px;margin:0 0 14px}h3{margin:0 0 8px;font-size:17px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f3f6ff;border-radius:10px;padding:14px 16px}
+.r{display:flex;align-items:center;gap:16px;margin-top:12px}.r p{margin:0;font-size:15px;color:var(--fraco)}
+button,.b{flex:none;min-height:44px;border:0;border-radius:10px;padding:0 20px;font:600 16px system-ui,sans-serif;background:var(--azul);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}button:hover,.b:hover{background:var(--fundo2)}button.ok{background:#14733f}:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+img{width:100%;height:auto;border-radius:12px;display:block;margin:0 0 14px;border:1px solid var(--linha)}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:14px;align-items:start;margin:14px 0}
+.bs{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.b.v{background:#fff;color:var(--azul);border:1px solid var(--linha)}main a:not(.b){color:var(--azul)}
+ul.regras{padding-left:20px;margin:8px 0 0}ul.regras li{margin:0 0 8px}
+footer{border-top:1px solid var(--linha);padding:24px 20px 50px;color:var(--fraco);font-size:15px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.r{flex-direction:column;align-items:stretch}button{justify-content:center}header{padding-top:38px}}
+</style></head><body>
+
+<header><div class="w">
+  <h1>Histórias em Código — DarkClips Pro</h1>
+  <p>Skill completa para criar Shorts, Reels e TikToks animados (personagens 2D expressivos em cenários 3D no Blender 5) com ritmo rápido de 1,2–2,0 s, transições variadas, upscale automático Full HD 1080×1920, thumbnail 4:5 e integração direta com a Dark Clip Studio.</p>
+  <nav>
+    <a href="#instalar">1. Instalar a Skill</a>
+    <a href="#criar">2. Criar um Vídeo</a>
+    <a href="#regras">3. Padrão &amp; Regras</a>
+    <a href="#ferramentas">4. Ferramentas</a>
+  </nav>
+</div></header>
+
+<main class="w">
+  <section id="instalar">
+    <h2><span>Passo 1</span> Instalar a skill (só na primeira vez no computador)</h2>
+    <div class="grid2">
+      <img src="img/wuchale.jpg" alt="Folha de cenas do vídeo O Tratado de Wuchale — 18 planos curtos em Blender 5 + 2D">
+      <img src="img/thumb.png" alt="Thumbnail 1080x1920 padronizada dentro da zona segura 4:5">
+    </div>
+    <p>Abra um chat novo no seu agente (Antigravity / Claude Code) e cole o comando abaixo. Ele instala a skill globalmente, confere se você já tem <strong>Blender 5</strong>, <strong>FFmpeg</strong> e <strong>Python</strong>, instala o que faltar com a sua permissão e roda um teste rápido de imagem.</p>
+    <article class="p">
+      <h3>Instalar e testar o ambiente</h3>
+      <pre id="i1">Instala a skill deste repositório: https://github.com/qualsuachance/historias-em-codigo-darkclips. Confere se o meu computador tem o Blender 5, o FFmpeg e o Python. O que faltar, me explica e instala com a minha permissão. No fim, roda o teste da história simples e me mostra a imagem.</pre>
+      <div class="r"><button data-c="i1">Copiar</button><p>Funciona no Windows (com EEVEE acelerado, CUDA/CPU e Whisper CPU já configurados), Mac e Linux.</p></div>
+    </article>
+    <div class="bs">
+      <a class="b" href="https://github.com/qualsuachance/historias-em-codigo-darkclips">Ver repositório no GitHub</a>
+      <a class="b v" href="movimento.md">Guia de movimento de câmera</a>
+    </div>
+  </section>
+
+  <section id="criar">
+    <h2><span>Passo 2</span> Criar cada novo vídeo (em um chat novo)</h2>
+    <p>Depois que a skill já estiver instalada no PC, abra um chat novo para cada vídeo (economiza contexto/tokens) e escolha um dos dois inícios:</p>
+
+    <article class="p">
+      <h3>Opção A — Pedir 5 ideias reais e absurdas</h3>
+      <pre id="c1">Usa a skill historias-em-codigo (já instalada no PC, sem precisar verificar ambiente nem rodar teste). Acha 5 histórias reais e absurdas com 2 fontes cada para um short de 35 a 40 segundos. Eu escolho uma, você escreve o roteiro (já com a versão marcada para o ElevenLabs) e seguimos direto para a produção.</pre>
+      <div class="r"><button data-c="c1">Copiar</button><p>O agente traz 5 histórias verificadas em 2 fontes; você escolhe uma e aprova o roteiro.</p></div>
+    </article>
+
+    <article class="p">
+      <h3>Opção B — Mandar um tema que você já escolheu</h3>
+      <pre id="c2">Usa a skill historias-em-codigo (já instalada no PC, sem precisar verificar ambiente nem rodar teste). Quero fazer um short de 35 a 40 segundos sobre: [COLOQUE O TEMA AQUI]. Confere os fatos em 2 fontes, escreve o roteiro (já com a versão marcada com tags de emoção para o ElevenLabs) e aguarda meu "pode" para começarmos.</pre>
+      <div class="r"><button data-c="c2">Copiar</button><p>Troque o trecho entre colchetes pelo tema desejado.</p></div>
+    </article>
+
+    <article class="p">
+      <h3>Passo 3 — Enviar a sua voz (ElevenLabs ou gravação)</h3>
+      <pre id="c3">Aqui está o áudio da minha voz: "C:\caminho\para\seu-audio.mp3". Pode sincronizar as palavras, montar os 18 planos de 1,2 a 2 segundos com ações literais, fazer a crítica multiagentes (máx. 2 rodadas) e me mostrar a folha de prova.</pre>
+      <div class="r"><button data-c="c3">Copiar</button><p>Você também pode pedir para gerar uma voz sintética temporária primeiro e trocar pela sua depois.</p></div>
+    </article>
+
+    <article class="p">
+      <h3>Passo 4 — Render acelerado Full HD (1080×1920), Thumbnail 4:5 e Publicação</h3>
+      <pre id="c4">Aprovado! Roda o render acelerado (EEVEE + todos os núcleos) com saída Full HD 1080x1920, gera a thumbnail no padrão 4:5, sobe tudo na minha plataforma Dark Clip Studio com título, alternativas, descrição, hashtags e tags, e limpa as pastas temporárias.</pre>
+      <div class="r"><button data-c="c4">Copiar</button><p>Entrega automaticamente em <code>projetos/&lt;slug&gt;/</code> e limpa os arquivos temporários pesados.</p></div>
+    </article>
+  </section>
+
+  <section id="regras">
+    <h2><span>Passo 3</span> O padrão embutido nesta skill</h2>
+    <img src="img/elenco.jpg" alt="Elenco de 37 personagens 2D da skill Histórias em Código" loading="lazy">
+    <div class="p">
+      <h3>Regras que já vêm travadas automaticamente</h3>
+      <ul class="regras">
+        <li><strong>Planos de 1,2 a 2,0 segundos:</strong> um short de ~35–40 s tem 16 a 20 planos distintos, com ângulos variados (plongée, contra-plongée, over-the-shoulder, close-up e plano geral).</li>
+        <li><strong>Ação literal na tela:</strong> nada de bonecos de mãos vazias — o que o roteiro narra aparece em cena (assinatura com pena, aperto de mão, carta recusada, tratado rasgando ao meio, armas/escudos, mapa 3D).</li>
+        <li><strong>Visual limpo (zero textos soltos):</strong> sem palavras grandes coloridas flutuando na tela; apenas <code>?</code> e <code>!</code> sobre os personagens, selos simbólicos nos papéis e mapas/quadros integrados em 3D atrás do personagem.</li>
+        <li><strong>Pés firmes no chão:</strong> câmera nivelada (<code>g = 0</code>) e sombras de contato reais sob todos os sapatos, sem flutuar nem atravessar mesas ou chão.</li>
+        <li><strong>Transições diversificadas:</strong> no máximo 3 objetos 3D passando na lente nas grandes trocas de cenário; o resto alterna entre <code>zoom_in</code>, <code>whip_pan</code> com motion blur e <code>corte</code> seco.</li>
+        <li><strong>Render rápido + Full HD 1080×1920:</strong> renderiza no Blender 5 com <code>EEVEE</code> (~12× mais rápido que Cycles) usando todos os núcleos da CPU e faz upscale automático limpo (<code>lanczos + unsharp</code>) para <strong>1080×1920</strong>.</li>
+        <li><strong>Thumbnail 4:5 segura:</strong> capa 1080×1920 com 100% da headline e do personagem dentro da área segura <strong>4:5</strong> (<code>Y = 285..1635</code>) para não cortar no feed.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ferramentas">
+    <h2><span>Passo 4</span> Ferramentas usadas</h2>
+    <div class="p">
+      <ul class="regras">
+        <li><a href="https://www.blender.org/download/">Blender 5</a> — cenários 3D, iluminação e profundidade (grátis).</li>
+        <li><a href="https://ffmpeg.org/">FFmpeg</a> — vídeo Full HD 1080×1920 e áudio (grátis).</li>
+        <li><a href="https://www.python.org/">Python 3.10+</a> — composição 2D (Skia), trilha/SFX e legendas (grátis).</li>
+        <li><a href="https://elevenlabs.io/">ElevenLabs</a> — narração expressiva com tags de emoção entre colchetes (opcional; também aceita voz gravada ou <code>edge-tts</code>).</li>
+        <li><strong>Dark Clip Studio</strong> — integração automática via <code>motor/publicar_darkclips.py</code> (variável <code>DARKCLIPS_PROJETOS</code>).</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="w">
+  Histórias em Código — Edição DarkClips Pro · Baseado no motor open-source <code>historias-em-codigo</code> com melhorias de ritmo, câmera, Windows/EEVEE, thumbnail 4:5 e publicação automatizada.
+</div></footer>
+
+<script>
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-c]');
+  if (!b) return;
+  const p = document.getElementById(b.dataset.c);
+  try { await navigator.clipboard.writeText(p.textContent); }
+  catch {
+    const r = document.createRange(); r.selectNodeContents(p);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    document.execCommand('copy');
+  }
+  b.textContent = 'Copiado!'; b.classList.add('ok');
+  setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 1800);
+});
+</script>
+</body></html>
