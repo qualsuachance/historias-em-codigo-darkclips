@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+_prova/
+_rascunho*/
+_final*/
+*.mp4
+*.wav
+*.mp3
+*.m4a
+qa_*/
