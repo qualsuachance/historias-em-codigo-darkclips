@@ -137,10 +137,11 @@ def quadro(q):
 
 if __name__ == '__main__':
     som = ['-i', H + '/som/mix.wav']
+    vf = 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.65:5:5:0.0,scale=out_color_matrix=bt709:out_range=tv' if W_ < 1080 else 'scale=out_color_matrix=bt709:out_range=tv'
     c = ['ffmpeg', '-y', '-loglevel', 'error', '-threads', '0', '-f', 'rawvideo', '-pix_fmt', 'bgr24',
          '-s', f'{W_}x{H_}', '-r', '30', '-i', '-'] + som + [
          '-c:v', 'libx264', '-preset', 'medium', '-crf', str(A.crf), '-pix_fmt', 'yuv420p',
-         '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709',
+         '-vf', vf, '-colorspace', 'bt709',
          '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart',
          '-c:a', 'aac', '-b:a', '256k', '-shortest', A.saida]
     f = subprocess.Popen(c, stdin=subprocess.PIPE)
