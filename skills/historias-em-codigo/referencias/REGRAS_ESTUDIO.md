@@ -34,6 +34,6 @@ Estas regras consolidam todos os ajustes de direção de arte, câmera, performa
 - Entregar o roteiro já marcado com tags de emoção entre colchetes para o **Eleven v3** (ex.: `[intrigued, fast-paced]`, `[sly, lowered voice]`, `[shouting, furious]`, `[triumphant]`).
 
 ## 7. Thumbnail Padronizada & Publicação Automática na Dark Clip Studio
-- **Thumbnail (`motor/gerar_thumb.py`):** 1080×1920 vertical, frame limpo (sem legenda) com personagem centralizado em expressão forte + headline curta em 2 linhas no topo seguro (`Y = 235` branca, `Y = 375` degradê amarelo→laranja com contorno escuro e sombra).
+- **Thumbnail (`motor/gerar_thumb.py`):** 1080×1920 vertical, frame limpo (sem legenda) com personagem centralizado em expressão forte e **100% do conteúdo dentro da zona segura 4:5 (`Y = 285..1635`, largura máx. `880 px`)** para não cortar nada no feed! Padrão: headline curta em 2 linhas na parte inferior segura (`Y = 1390` branca, `Y = 1525` degradê amarelo→laranja, livre da coroa/rosto e do ícone superior direito).
 - **Publicação (`motor/publicar_darkclips.py`):** copia automaticamente `<slug>_final.mp4`, `<slug>_thumb.png`, `publicacao.md` (`## Título recomendado`, `## Alternativas`, `## Descrição`, `## Tags`) e `roteiro.txt` para `D:\Antigravity - DarkClips\projetos\<slug>\` (configurável via variável `DARKCLIPS_PROJETOS`), aparecendo instantaneamente em `http://localhost:4310`.
 - **Limpeza:** sempre apagar pastas temporárias (`_prova`, `_rascunho*`, `_final*`, `cenas*`) após aprovação.
