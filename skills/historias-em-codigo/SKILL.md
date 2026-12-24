@@ -8,73 +8,67 @@ description: >-
   instalar/testar o motor, achar histórias reais, montar cenas, gerar thumbnail ou publicar na Dark Clip Studio.
 ---
 
-# Histórias em Código — Edição DarkClips Pro
+# Histórias em Código — Edição DarkClips Pro (v5)
 
 `SKILL_DIR` é a pasta deste arquivo. No Windows, use sempre o Python do ambiente virtual `SKILL_DIR/.venv/Scripts/python.exe` (ou `python3` no Mac/Linux).
 
 Leia antes de criar qualquer cena:
 - [PADRAO.md](./referencias/PADRAO.md) — estilo em números (1080×1920, 30 fps, traço, luz, som)
 - [PECAS.md](./referencias/PECAS.md) — elenco, expressões, roupas, chapéus, cenários e props 3D
-- [ROTEIRO.md](./referencias/ROTEIRO.md) — estrutura em 7 partes (até 90 palavras, 35–40 s)
+- [ROTEIRO.md](./referencias/ROTEIRO.md) — estrutura em 7 partes (35–40 s ~90 palavras ou 60–80 s ~200 palavras)
 - [MOVIMENTO.md](./referencias/MOVIMENTO.md) — curvas de câmera contínua (`pico`, `suave`, `freio`, `arr`, `geo`)
-- [REGRAS_ESTUDIO.md](./referencias/REGRAS_ESTUDIO.md) — regras obrigatórias do estúdio (ritmo 1,2–2,0 s, zero textos soltos, pés firmes, mapa 3D, transições variadas, ElevenLabs, thumbnail e Dark Clip Studio)
+- [REGRAS_ESTUDIO.md](./referencias/REGRAS_ESTUDIO.md) — regras obrigatórias v5 (ineditismo em redes sociais, 40–48 planos curtos, personagem original, portas/janelas reais, veículos animados, props 3D/3/4, iluminação dramática, 2 agentes críticos, áudio natural, `render_acelerado.py`, thumbnail e Dark Clip Studio)
 
 ## Fluxo completo de produção
 
 Mostre o resultado e espere aprovação nos passos marcados com ✋.
 
 1. **Computador (`historia.py verificar`).**
-   - Confere Python ≥ 3.10, Blender ≥ 5.0 (busca em `PATH`, `BLENDER`, `C:\Program Files\Blender Foundation` e `D:\Program Files\Blender Foundation`), FFmpeg e pacotes do `motor/requirements.txt` (incluindo `av<16` para compatibilidade do `faster-whisper` no Windows).
-   - Faltou algo? Explique o que é, informe que é grátis e peça permissão antes de instalar.
-   - Crie sempre o ambiente virtual em `SKILL_DIR/.venv`.
+   - Confere Python ≥ 3.10, Blender ≥ 5.0 (busca em `PATH`, `BLENDER`, `C:\Program Files\Blender Foundation` e `D:\Program Files\Blender Foundation`), FFmpeg e pacotes do `motor/requirements.txt` (incluindo `av<16` para `faster-whisper` no Windows).
+   - Pule esta verificação se o usuário avisar que o ambiente já está instalado.
 
-2. **História e Roteiro ✋.**
-   - Traga histórias reais e absurdas verificadas em **pelo menos 2 fontes** (salve os links em `fontes.md`).
-   - Escreva em **até 90 palavras** (35–40 s) no molde de `ROTEIRO.md`.
-   - Entregue também o roteiro pronto para o **ElevenLabs (v3)** com tags de emoção entre colchetes (`[intrigued]`, `[sly]`, `[shouting, furious]`, etc.).
+2. **História Inédita e Roteiro ✋.**
+   - Traga histórias reais e absurdas verificadas em **pelo menos 2 fontes independentes** (salve os links em `fontes.md`).
+   - **Filtro obrigatório de ineditismo:** filtre candidatas contra `site:youtube.com`, `site:tiktok.com`, `site:instagram.com` e a biblioteca local do Dark Clip Studio para não repetir temas já explorados.
+   - Escreva em **~90 palavras** (35–40 s) ou **195–215 palavras** (60–80 s), entregando versão limpa + versão pronta para o **ElevenLabs (v3)** com tags de emoção entre colchetes.
 
 3. **Projeto (`historia.py nova NOME --de simples`).**
    - Salve `roteiro.tsv` (1 frase por linha), `roteiro.txt` e `fontes.md`.
-   - Consulte `modelos/tratado-wuchale/` como referência ouro de 18 planos curtos, ações literais, painel 3D e transições diversificadas.
+   - Consulte `modelos/falso-principe-zulu/` (referência ouro **60–80 s**, 44 planos, 10 locações 3D, trem animado e janela do vagão) e `modelos/tratado-wuchale/` (referência ouro **35–40 s**, 18 planos).
 
 4. **Voz (`historia.py voz NOME audio.mp3`) ✋.**
    - Aceita voz gravada, ElevenLabs ou voz sintética temporária (`edge-tts`).
-   - Roda `faster-whisper` em `cpu` (`int8`) por padrão no Windows (evita erro de `cublas64_12.dll`).
+   - Roda `faster-whisper` em `cpu` (`int8`) por padrão no Windows.
    - Copie o `NQ` exato devolvido para `plano.py`.
 
-5. **Decupagem e Cenas (1,2 a 2,0 s por plano).**
-   - Quebre o short de ~35–40 s em **16 a 20 planos curtos de 1,2 a 2,0 segundos**.
-   - **Ação literal na tela:** se o roteiro diz *"assinam"*, mostre penas escrevendo e aperto de mão; se diz *"rasgou"*, mostre o papel rasgando em duas metades com pedaços voando; se diz *"no mapa"*, monte um painel 3D real no cenário atrás do personagem.
-   - **Diversifique ângulos e curvas (`MOVIMENTO.md`):** alterne plongée, contra-plongée, close-up, over-the-shoulder e plano geral usando `pico`, `suave`, `freio`, `arr` e `geo`.
-   - **Regras visuais rígidas (`REGRAS_ESTUDIO.md`):**
-     - **ZERO palavras soltas / títulos grandes coloridos** (`titulo(...)`) na tela.
-     - **Apenas `?` e `!`** (`exclama(...)`) em cima dos personagens.
-     - Papéis/cartas nas mãos usam **símbolos visuais** (selo verde ✓, selo vermelho ✗, carimbo ✗), nunca palavras escritas.
-     - **Pés firmes no chão:** use sempre `g = 0` nas câmeras, `pes='passo'` (para manter sombras de contato sob os sapatos!), `frente = 0` padrão, e posicione personagens com folga atrás/à frente de mesas (nunca dentro do tampo!).
-     - **Transições diversificadas (`motor/monta_v3.py`):** use no máximo **3** objetos 3D passando na lente (`tronco`, `coluna`, `caixotes`) nas grandes mudanças de locação; alterne o restante entre `zoom_in`, `whip_pan` (motion blur horizontal) e `corte` seco.
+5. **Decupagem, Cenários 3D Ricos e Personagens Originais (1,2 a 2,2 s por plano).**
+   - Quebre o short de 60–80 s em **40 a 48 planos curtos** (ou 16–20 em 35–40 s) em **8 a 10 locações 3D distintas**.
+   - **Ação 100% literal e continuidade espacial:** portas abertas mostram interior real (zero blocos brancos estourados em portas/janelas); veículos andam com `chaves(...)` + plano dentro da janela; todos os pisos caminháveis nivelados em `z = 0.000`; mesas com saia frontal de madeira.
+   - **Personagem original:** defina `cab`/`cab2` e cabelo natural em 2 passadas (`YH = 0.0`) sem copiar barba/cabelo de `EL['otis']`.
+   - **Props 3D + 2D em 3/4** com degradê, espessura lateral e alto contraste; interiores com `amb = 0.32–0.46` e contraste quente/frio; máximo **2–3** `!`/`?` (usar expressões exageradas no resto) e **zero** `titulo(...)`.
+   - **Transições diversificadas (`motor/monta_v3.py`):** no máximo **3** objetos 3D passando na lente (`tronco`, `coluna`, `caixotes`); alterne o resto entre `zoom_in`, `whip_pan` e `corte`.
 
-6. **Prova rápida + Crítica Multiagentes (máx. 2 rodadas) ✋.**
-   - Renderize `prova.jpg` com `EEVEE=1` (`historia.py prova NOME ...`) — leva ~1 a 2 minutos.
-   - Abra `prova.jpg` e dê zoom nos quadros-chave para corrigir enquadramento, rostos obstruídos ou atravessamento de objetos.
-   - Chame um agente **Diretor de Animação Crítico** para avaliar sem dó (máximo 2 rodadas até nota ≥ 9/10).
+6. **Folha Completa de Prova + Crítica de 2 Agentes + Aprovação ✋.**
+   - Valide câmera contínua (`historia.py medir NOME`) e renderize a **folha completa do 1º ao último segundo** (`EEVEE=1`, `historia.py prova NOME --processos <N>`).
+   - Rode **2 agentes críticos em paralelo** (*Diretor de Animação & Continuidade* + *Diretor de Arte 3D & Props*) auditando `prova.jpg` e o código contra as referências.
+   - Aplique os ajustes, regenere a folha completa e apresente ao usuário para aprovação **antes** do render final.
 
-7. **Áudio e Render Acelerado OBRIGATÓRIO (`render_acelerado.py` -> 540×960 + upscale final 1080×1920).**
-   - Rode `historia.py som NOME` (`-14,00 LUFS`).
-   - **PROIBIDO renderizar o Blender ou o `compoe.py` em `1080×1920` (`esc=100` / `fator=1.0`), PROIBIDO rodar `historia.py final` e PROIBIDO abrir 2 instâncias do Blender em paralelo!**
-   - **SEMPRE use exclusivamente o script oficial `motor/render_acelerado.py`:**
+7. **Áudio Natural + Render Acelerado (`motor/render_acelerado.py`).**
+   - Rode `historia.py som NOME` (`-14,00 LUFS`) com SFX orgânicos/discretos (`-20` a `-26 dB`, sem *pops* sintéticos) e música ~5 dB mais baixa (voz 11–15 dB acima).
+   - Renderize usando o script oficial acelerado (1 Blender `EEVEE=1` dedicado `esc=35 am=2` + `compoe.py` em `0.5` nos todos os núcleos em paralelo + `monta_v3.py --esc 0.5` saindo em **1080×1920 Full HD**):
      ```bash
-     python "SKILL_DIR/motor/render_acelerado.py" <pasta_projeto> <pasta_projeto>/<slug>_final.mp4
+     python "SKILL_DIR/motor/render_acelerado.py" <pasta_projeto> <slug>_final.mp4
      ```
-   - Ele trava automaticamente **1 Blender dedicado (`EEVEE=1`, `esc=50` = `540×960`)**, composição 2D em `0.5` usando **todos os núcleos da CPU**, transições diversificadas (`monta_v3.py`) e faz o **upscale limpo para `1080×1920` Full HD (`lanczos + unsharp`) somente na montagem final** (~10 s)!
+   - Para ajustes pontuais pós-render (ex.: corrigir 1 cena ou o áudio), renderize **apenas aquela cena** e emende via FFmpeg sem re-renderizar o filme inteiro.
 
-8. **Thumbnail padronizada + Publicação automática na Dark Clip Studio + Limpeza.**
-   - Gere a thumbnail 1080×1920 a partir do melhor frame centralizado (sem legenda) com headline curta em 2 linhas no topo:
+8. **Auditoria do MP4 Final + Thumbnail 1080×1920 + Publicação na Dark Clip Studio + Limpeza.**
+   - Extraia uma folha de 36 quadros do MP4 final e inspecione visualmente via `read_file`.
+   - Gere a thumbnail 1080×1920 a partir de 1 frame limpo (sem legenda) com `--pos baixo` (área segura 4:5):
      ```bash
-     python "SKILL_DIR/motor/gerar_thumb.py" <frame_ou_mp4> <slug>_thumb.png --linha1 "LINHA 1" --linha2 "LINHA 2!"
+     python "SKILL_DIR/motor/gerar_thumb.py" <frame_limpo.jpg> <slug>_thumb.png --linha1 "LINHA 1" --linha2 "LINHA 2!" --pos baixo
      ```
-   - Escreva `publicacao.md` com as 4 seções obrigatórias: `## Título recomendado`, `## Alternativas`, `## Descrição` (com 3–5 hashtags no fim) e `## Tags`.
-   - Publique automaticamente na plataforma local **Dark Clip Studio** (`D:\Antigravity - DarkClips\projetos\<slug>\`):
+   - Escreva `publicacao.md` com as 4 seções (`## Título recomendado`, `## Alternativas`, `## Descrição` com hashtags e `## Tags`) e publique na **Dark Clip Studio**:
      ```bash
      python "SKILL_DIR/motor/publicar_darkclips.py" <pasta_projeto> <slug>
      ```
-   - Apague as pastas temporárias (`_prova`, `_rascunho*`, `_final*`, `cenas*`) após aprovação para liberar espaço em disco.
+   - Apague pastas temporárias (`_prova`, `_rascunho*`, `_final*`, `_patch*`) após aprovação.

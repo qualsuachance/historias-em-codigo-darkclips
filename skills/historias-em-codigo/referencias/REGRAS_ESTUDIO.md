@@ -1,39 +1,63 @@
-# Regras do Estúdio — Padrão Validado (v4)
+# Regras do Estúdio — Padrão Validado (v5)
 
-Estas regras consolidam todos os ajustes de direção de arte, câmera, performance no Windows e integração com a plataforma **Dark Clip Studio**.
+Estas regras consolidam todos os ajustes de direção de arte, narrativa, áudio, performance no Windows e integração com a plataforma **Dark Clip Studio**, refinados diretamente contra as referências visuais de alta performance.
 
-## 1. Ritmo e Decupagem
-- **Planos de 1,2 a 2,0 segundos:** um short de 35–40 s deve ter **16 a 20 planos distintos**. Nunca segurar um mesmo enquadramento por 5–13 s.
-- **Ação literal na tela (zero teatro de mãos vazias):** toda frase do roteiro deve ter correspondência visual concreta (pena assinando, aperto de mão, carta rejeitada, papel rasgando ao meio com pedaços voando, armas/escudos em batalha, mapa 3D).
-- **Ângulos variados:** alternar plongée, contra-plongée, close-up, over-the-shoulder, plano lateral e plano geral.
+## 1. Pesquisa de Histórias 100% Inéditas em Vídeo
+- **Filtro obrigatório de ineditismo:** além de conferir a biblioteca local (`D:\Antigravity - DarkClips\projetos`), pesquisar cada tema candidato em `site:youtube.com`, `site:tiktok.com` e `site:instagram.com`. **Descartar temas já saturados em Shorts/Reels/TikTok.**
+- **Fontes profundas:** minerar arquivos jornalísticos e acadêmicos (*JSTOR Daily*, *Smithsonian*, *The Public Domain Review*, *Der Spiegel*, *Atlas Obscura*, *Arquivo S*) e confirmar cada fato em **pelo menos 2 fontes independentes** (salvas em `fontes.md`).
+- **Formatos aceitos:** 35–40 s (~90 palavras) ou **60–80 s (~195–215 palavras)**, sempre com versão limpa + versão marcada para **ElevenLabs v3**.
+
+## 2. Ritmo, Decupagem e Continuidade Espacial
+- **Planos curtos de 1,2 a 2,2 segundos:** um short de 35–40 s tem 16–20 planos; um short de **60–80 s tem 40–48 planos distintos** distribuídos em **8 a 10 locações 3D diferentes** (evitar repetir o mesmo cenário de fundo várias vezes seguidas).
+- **Ação 100% literal sincronizada com a narração:**
+  - Entrada em prédio/igreja → fachada externa com **porta real aberta revelando o interior** (NUNCA retângulo branco estourado tampando porta ou janela!).
+  - Tirar sapatos / pisar em vidro → close baixo de corpo inteiro tirando os sapatos + par 3D no chão + cacos triangulares especulares.
+  - Fuga de trem → **animar o trem com `chaves(grupo, 'location', ...)`** + plano **dentro da janela do vagão em movimento** com paisagem passando lá fora (NUNCA personagem correndo ao lado de trem parado!).
+  - Final variado → nunca repetir 3–4 planos iguais do personagem andando de costas; alternar saída, afastamento, ficha/arquivo em branco e cenário vazio final.
+- **Continuidade espacial:** não teletransportar o personagem do nada para outra locação sem transição narrativa; usar elementos de imaginação dentro da própria cena (ex.: coroa dourada flutuante).
+- **Zero cabeça cortada:** em planos baixos ou médios, enquadrar sempre com folga acima da cabeça (ou usar insert focado 100% no objeto).
 - **Curvas contínuas (`MOVIMENTO.md`):** usar `pico`, `suave`, `freio`, `arr` e `geo` — nunca velocidade constante e nunca câmera parada.
 
-## 2. Limpeza Visual (Zero Poluição)
+## 3. Personagens Originais, Expressões e Limpeza Visual
+- **Personagem 100% original (zero reciclagem de barba/cabelo):** nunca derivar protagonista de `EL['otis']` herdando `cab` marrom + `barba` (gera "dois cabelos"). Definir `cab`/`cab2` próprios e `barba=None` (ou bigode/barba exclusiva).
+- **Cabelo natural (zero cara de coroa):** desenhar cabelos cacheados/volumosos com múltiplos círculos/elipses sobrepostos em 2 passadas (1ª passada: contorno externo único em `TR`; 2ª passada: preenchimento em degradê quente + arcos sutis de volume), centrados em `YH = 0.0`.
 - **NÃO usar palavras soltas / títulos grandes coloridos** (`titulo(...)`) na tela.
-- **Permitido sobre personagens:** apenas `?` e `!` (`exclama(...)`).
-- **Props 2D nas mãos:** usar símbolos visuais limpos (selo verde ✓, selo vermelho ✗, lacre de cera, carimbo ✗), sem palavras escritas.
-- **Mapas, quadros e gráficos:** sempre integrados como **objetos 3D no Blender** (`pecas3.tela` em moldura/cavalete de madeira posicionado **atrás** do personagem), pintados na mesma paleta/traço da animação — nunca cartões 2D flutuando na frente da tela.
-- **Silhueta exclusiva do protagonista:** cor de roupa única (nunca repetida em figurantes/inimigos) e chapéu/coroa distinto registrado em `bonecos.HAT` + `bonecos.YH` usando a chave `chapeu='...'`.
+- **Uso econômico de `?` e `!`:** no máximo **2 a 3 picos** por vídeo; no restante, expressar choque/pânico/malícia com **expressões faciais exageradas** (`dict(o='anel', pu=.020, b='grade')`, `b='o'`, `suor`, linhas de impacto).
+- **Mapas, quadros e murais:** integrados como objetos 3D no Blender (`pecas3.tela` em moldura/cavalete atrás do personagem, mural de cortiça com recortes, relógio de parede).
 
-## 3. Pés Firmes no Chão e Zero Atravessamento
-- **Câmera nivelada (`g = 0`):** nunca usar Dutch tilt (`g != 0`), pois inclina o eixo do `MatTela` em relação ao plano do chão e faz um pé afundar enquanto o outro flutua.
-- **Sombras de contato sempre ativas (`pes='passo'`):** nunca usar `pes='fixo'`, pois `ator25.py` só desenha sombra de contato sob os sapatos quando `pes='passo'` (personagens parados com 1 ponto no caminho já ficam imóveis com `amp = 0`).
-- **Profundidade natural (`frente = 0`):** manter o padrão do motor em `pinta(...)` e posicionar personagens com folga real atrás ou à frente de mesas (ex.: mesa em `y = 1.05`, profundidade `0.85` → personagens atrás em `y = 1.68`).
-- **Pedras discretas no chão:** raio máximo `0.028` para não engolir sapatos.
+## 4. Cenários 3D Ricos, Iluminação Dramática e Props 3/4
+- **Iluminação de interiores com contraste quente/frio:** baixar `amb` para `0.32–0.46` (evitar interiores lavados/uniformes) e usar luzes focais quentes (luminária de banqueiro, holofote, lampião) contra luz fria lateral/lunar + `vinheta = 0.28`.
+- **Arquitetura rica:** telhados em duas águas, lambris de madeira, janelas com caixilhos (`emi <= 0.75`, nunca branco estourado!), estantes fechadas até o teto e **saia frontal de madeira em mesas** (`z = 0.12..0.82`) para oclusão limpa das pernas.
+- **Props 3D reais + 2D em perspectiva 3/4:** promover objetos de mesa/chão para 3D real no Blender (cacos triangulares especulares, sacos de estopa `torno`, moedas, caixa registradora, frascos torneados, sapatos 3D) e desenhar props 2D de mão em **perspectiva 3/4 com espessura lateral, degradê, brilho especular e alto contraste** contra o fundo (ex.: frasco azul-cobalto na parede verde-água, jornal curvado `1.5×–1.65×`).
 
-## 4. Transições Diversificadas (`motor/monta_v3.py`)
-- **Máximo 3 objetos 3D cruzando a lente** (`tronco`, `coluna`, `caixotes`, `barris`) em todo o vídeo — reservados apenas para grandes trocas de locação.
-- **Demais cortes:** alternar entre `zoom_in` (zoom dinâmico de 6 quadros), `whip_pan` (chicotada lateral com motion blur horizontal) e `corte` (corte seco no tempo certo).
+## 5. Pés Firmes no Chão e Zero Atravessamento
+- **Todos os pisos caminháveis nivelados em `z = 0.000`:** plataformas de estação, tapetes (`z = 0.002`), estradas e buracos nunca podem elevar o piso acima de `z = 0.002` onde atores pisam, nem ter buracos sob os pés dos atores.
+- **Câmera nivelada (`g = 0`):** nunca usar Dutch tilt (`g != 0`).
+- **Sombras de contato sempre ativas (`pes='passo'`):** nunca usar `pes='fixo'`.
+- **Folga real em mesas/balcões:** manter `frente = 0` e posicionar personagens com folga real atrás/à frente e separados em X para nunca um personagem tampar o outro.
 
-## 5. Performance no Windows & Render Acelerado OBRIGATÓRIO
-- **PROIBIDO renderizar em `1080×1920` nativo (`esc=100` / `fator=1.0` / `historia.py final`) e PROIBIDO abrir 2 Blenders em paralelo** (eles brigam pela mesma GPU e deixam 5× mais lento!).
-- **SEMPRE usar `motor/render_acelerado.py`:** renderiza com **1 Blender dedicado** (`EEVEE=1`, `esc=50` = `540×960`), compõe em `0.5` usando **todos os núcleos da CPU** (`os.cpu_count()`), e o `monta_v3.py` aplica **upscale automático limpo (`lanczos + unsharp`) para `1080×1920` Full HD somente na saída final do FFmpeg**!
-- **Whisper no Windows:** `voz.py` usa `device='cpu'` com `int8` por padrão e `av<16` no `requirements.txt`.
+## 6. Transições Diversificadas (`motor/monta_v3.py`)
+- **Máximo 3 objetos 3D cruzando a lente** (`tronco`, `coluna`, `caixotes`, `barris`) em todo o vídeo — apenas nas grandes trocas de locação.
+- **Demais cortes:** alternar entre `zoom_in`, `whip_pan` (motion blur horizontal) e `corte` seco.
 
-## 6. Voz no ElevenLabs
-- Entregar o roteiro já marcado com tags de emoção entre colchetes para o **Eleven v3** (ex.: `[intrigued, fast-paced]`, `[sly, lowered voice]`, `[shouting, furious]`, `[triumphant]`).
+## 7. Auditoria Multiagentes + Folha Completa Antes do Render
+- Antes de renderizar o vídeo completo, gerar **folha completa de prova do 1º ao último segundo** (`historia.py prova <pasta>`, 1 quadro por plano) e rodar **2 agentes críticos em paralelo**:
+  1. **Diretor de Animação & Continuidade Crítico** (enquadramento, cabeça, cabelo, continuidade espacial, movimento de veículos, expressões e ritmo).
+  2. **Diretor de Arte 3D & Props Crítico** (props 3D/2D em 3/4, contraste de luz, arquitetura e oclusão/pés).
+- Apresentar a folha completa de aprovação ao usuário antes de disparar o render final.
+- **Ajustes pontuais pós-render:** para corrigir 1 cena isolada ou o áudio, renderizar **apenas aquela cena** e fazer emenda cirúrgica via FFmpeg + novo `mix.wav`, sem re-renderizar o filme inteiro.
 
-## 7. Thumbnail Padronizada & Publicação Automática na Dark Clip Studio
-- **Thumbnail (`motor/gerar_thumb.py`):** 1080×1920 vertical, frame limpo (sem legenda) com personagem centralizado em expressão forte e **100% do conteúdo dentro da zona segura 4:5 (`Y = 285..1635`, largura máx. `880 px`)** para não cortar nada no feed! Padrão: headline curta em 2 linhas na parte inferior segura (`Y = 1390` branca, `Y = 1525` degradê amarelo→laranja, livre da coroa/rosto e do ícone superior direito).
-- **Publicação (`motor/publicar_darkclips.py`):** copia automaticamente `<slug>_final.mp4`, `<slug>_thumb.png`, `publicacao.md` (`## Título recomendado`, `## Alternativas`, `## Descrição`, `## Tags`) e `roteiro.txt` para `D:\Antigravity - DarkClips\projetos\<slug>\` (configurável via variável `DARKCLIPS_PROJETOS`), aparecendo instantaneamente em `http://localhost:4310`.
-- **Limpeza:** sempre apagar pastas temporárias (`_prova`, `_rascunho*`, `_final*`, `cenas*`) após aprovação.
+## 8. Áudio Natural e Equilibrado
+- **SFX orgânicos e discretos (`-20` a `-26 dB`):** evitar *pops* e *tinidos* sintéticos estridentes; priorizar passos, madeira, vapor, aplausos suaves e `baque` bem controlado.
+- **Música de fundo mais baixa (`-18` a `-24 dB`):** deixar a voz do ElevenLabs dominar com folga (**11–15 dB acima do fundo**), mix final em `-14,00 LUFS`.
+- **Whisper no Windows:** `voz.py` usa `device='cpu'` com `int8` e `av<16`.
+
+## 9. Render Acelerado Real no Windows (`motor/render_acelerado.py`)
+- **1 única instância dedicada do Blender (`EEVEE=1`, `esc=35`, `am=2`):** nunca rodar 2 Blenders simultâneos brigando pela mesma GPU.
+- **Pipeline GPU + CPU em paralelo:** enquanto o Blender renderiza a próxima cena 3D, `compoe.py` compõe a cena anterior em **metade da resolução (`0.5` = `540×960`) usando todos os núcleos da CPU (`os.cpu_count()`)**.
+- **Saída Full HD 1080×1920:** `monta_v3.py --esc 0.5` faz o upscale final Lanczos + sharpen + `bt709` entregando o MP4 pronto em **1080×1920 (30 FPS, AAC 256k)**.
+
+## 10. Thumbnail Padronizada & Publicação na Dark Clip Studio
+- **Thumbnail (`motor/gerar_thumb.py`):** 1080×1920 a partir de 1 frame limpo (sem legenda, renderizado em `1080×1920`) com headline curta em 2 linhas dentro da área segura 4:5 (`--pos baixo` recomendado para não cobrir rosto/cabelo).
+- **Publicação (`motor/publicar_darkclips.py`):** copia `<slug>_final.mp4`, `<slug>_thumb.png`, `publicacao.md` e `roteiro.txt` para `D:\Antigravity - DarkClips\projetos\<slug>\` (`http://localhost:4310`).
+- **Limpeza:** sempre apagar pastas temporárias (`_prova`, `_rascunho*`, `_final*`, `_patch*`) após aprovação.
