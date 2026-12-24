@@ -25,9 +25,9 @@ Estas regras consolidam todos os ajustes de direção de arte, câmera, performa
 - **Máximo 3 objetos 3D cruzando a lente** (`tronco`, `coluna`, `caixotes`, `barris`) em todo o vídeo — reservados apenas para grandes trocas de locação.
 - **Demais cortes:** alternar entre `zoom_in` (zoom dinâmico de 6 quadros), `whip_pan` (chicotada lateral com motion blur horizontal) e `corte` (corte seco no tempo certo).
 
-## 5. Performance no Windows & Compatibilidade
-- **Blender `EEVEE=1`:** ~12× mais rápido que Cycles em placas GTX (~1,5 s/quadro vs ~21 s/quadro) com visual praticamente idêntico; usar `CUDA` + CPU (nunca `OPTIX` em GTX sem RT cores) se precisar de Cycles.
-- **Todos os núcleos da CPU:** passar `os.cpu_count()` para `compoe.py` e `-threads 0` para o FFmpeg.
+## 5. Performance no Windows & Render Acelerado OBRIGATÓRIO
+- **PROIBIDO renderizar em `1080×1920` nativo (`esc=100` / `fator=1.0` / `historia.py final`) e PROIBIDO abrir 2 Blenders em paralelo** (eles brigam pela mesma GPU e deixam 5× mais lento!).
+- **SEMPRE usar `motor/render_acelerado.py`:** renderiza com **1 Blender dedicado** (`EEVEE=1`, `esc=50` = `540×960`), compõe em `0.5` usando **todos os núcleos da CPU** (`os.cpu_count()`), e o `monta_v3.py` aplica **upscale automático limpo (`lanczos + unsharp`) para `1080×1920` Full HD somente na saída final do FFmpeg**!
 - **Whisper no Windows:** `voz.py` usa `device='cpu'` com `int8` por padrão e `av<16` no `requirements.txt`.
 
 ## 6. Voz no ElevenLabs
