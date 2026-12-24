@@ -61,3 +61,6 @@ Estas regras consolidam todos os ajustes de direção de arte, narrativa, áudio
 - **Thumbnail (`motor/gerar_thumb.py`):** 1080×1920 a partir de 1 frame limpo (sem legenda, renderizado em `1080×1920`) com headline curta em 2 linhas dentro da área segura 4:5 (`--pos baixo` recomendado para não cobrir rosto/cabelo).
 - **Publicação (`motor/publicar_darkclips.py`):** copia `<slug>_final.mp4`, `<slug>_thumb.png`, `publicacao.md` e `roteiro.txt` para `D:\Antigravity - DarkClips\projetos\<slug>\` (`http://localhost:4310`).
 - **Limpeza:** sempre apagar pastas temporárias (`_prova`, `_rascunho*`, `_final*`, `_patch*`) após aprovação.
+
+## 11. Cérebro do Estúdio (`referencias/CEREBRO.md`)
+- **Ler no início de todo vídeo** e **atualizar no fim de todo vídeo** (diário + lições), publicando no GitHub com `motor/atualizar_cerebro.py`. Cada vídeo é feito num chat separado: o cérebro é a única memória entre eles.

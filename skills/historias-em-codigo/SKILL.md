@@ -13,6 +13,7 @@ description: >-
 `SKILL_DIR` é a pasta deste arquivo. No Windows, use sempre o Python do ambiente virtual `SKILL_DIR/.venv/Scripts/python.exe` (ou `python3` no Mac/Linux).
 
 Leia antes de criar qualquer cena:
+- **[CEREBRO.md](./referencias/CEREBRO.md) — LEIA PRIMEIRO, em todo vídeo.** Memória do estúdio com as lições de cada vídeo já feito (render, câmera, som, thumbnail, pedidos do usuário). As lições valem como regra e se sobrepõem ao resto quando houver conflito.
 - [PADRAO.md](./referencias/PADRAO.md) — estilo em números (1080×1920, 30 fps, traço, luz, som)
 - [PECAS.md](./referencias/PECAS.md) — elenco, expressões, roupas, chapéus, cenários e props 3D
 - [ROTEIRO.md](./referencias/ROTEIRO.md) — estrutura em 7 partes (35–40 s ~90 palavras ou 60–80 s ~200 palavras)
@@ -72,3 +73,15 @@ Mostre o resultado e espere aprovação nos passos marcados com ✋.
      python "SKILL_DIR/motor/publicar_darkclips.py" <pasta_projeto> <slug>
      ```
    - Apague pastas temporárias (`_prova`, `_rascunho*`, `_final*`, `_patch*`) após aprovação.
+
+9. **Atualizar o Cérebro no GitHub (obrigatório, em TODO vídeo, sem precisar pedir).**
+   Cada vídeo é feito em um chat separado; o que não for escrito aqui se perde.
+   - Logo depois da publicação/limpeza, edite `referencias/CEREBRO.md`:
+     - Acrescente 1 linha no topo do **Diário de vídeos** (data, slug, duração/planos, o que funcionou, o que corrigir).
+     - Acrescente ou edite as **Lições consolidadas** com cada erro, correção, tempo de render e pedido do usuário deste vídeo (curto e acionável; se contradizer uma lição antiga, reescreva a antiga).
+   - Publique no repositório e sincronize a instalação local:
+     ```bash
+     python "SKILL_DIR/motor/atualizar_cerebro.py" "Cérebro: lições do vídeo <slug>"
+     ```
+     O script clona o repositório numa pasta temporária, copia o `CEREBRO.md` local (e qualquer arquivo da skill que você tenha alterado de propósito, com `--incluir caminho/relativo`), faz commit e push na `main`, e confere que a instalação local ficou igual ao GitHub.
+   - Se o push falhar (sem login do Git), avise o usuário com o erro e deixe o `CEREBRO.md` local já atualizado.
