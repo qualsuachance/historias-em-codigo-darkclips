@@ -58,9 +58,14 @@ Mostre o resultado e espere aprovação nos passos marcados com ✋.
    - Abra `prova.jpg` e dê zoom nos quadros-chave para corrigir enquadramento, rostos obstruídos ou atravessamento de objetos.
    - Chame um agente **Diretor de Animação Crítico** para avaliar sem dó (máximo 2 rodadas até nota ≥ 9/10).
 
-7. **Áudio e Render Acelerado (`EEVEE=1` + todos os núcleos da CPU).**
+7. **Áudio e Render Acelerado OBRIGATÓRIO (`render_acelerado.py` -> 540×960 + upscale final 1080×1920).**
    - Rode `historia.py som NOME` (`-14,00 LUFS`).
-   - Renderize com `EEVEE=1` (12× mais rápido que Cycles em GTX/Windows com qualidade visual equivalente) e `--processos <N_CORES>`, montando o vídeo final com `motor/monta_v3.py` (transições diversificadas + legendas + grão + áudio).
+   - **PROIBIDO renderizar o Blender ou o `compoe.py` em `1080×1920` (`esc=100` / `fator=1.0`), PROIBIDO rodar `historia.py final` e PROIBIDO abrir 2 instâncias do Blender em paralelo!**
+   - **SEMPRE use exclusivamente o script oficial `motor/render_acelerado.py`:**
+     ```bash
+     python "SKILL_DIR/motor/render_acelerado.py" <pasta_projeto> <pasta_projeto>/<slug>_final.mp4
+     ```
+   - Ele trava automaticamente **1 Blender dedicado (`EEVEE=1`, `esc=50` = `540×960`)**, composição 2D em `0.5` usando **todos os núcleos da CPU**, transições diversificadas (`monta_v3.py`) e faz o **upscale limpo para `1080×1920` Full HD (`lanczos + unsharp`) somente na montagem final** (~10 s)!
 
 8. **Thumbnail padronizada + Publicação automática na Dark Clip Studio + Limpeza.**
    - Gere a thumbnail 1080×1920 a partir do melhor frame centralizado (sem legenda) com headline curta em 2 linhas no topo:
