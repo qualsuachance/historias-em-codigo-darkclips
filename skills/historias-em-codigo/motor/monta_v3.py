@@ -12,6 +12,7 @@ p.add_argument('saida')
 p.add_argument('--esc', type=float, default=.5)
 p.add_argument('--crf', type=int, default=16)
 p.add_argument('--grao', type=float, default=1.5)
+p.add_argument('--previa', action='store_true', help='Sai na resolucao de trabalho (540x960), sem upscale p/ 1080x1920')
 A = p.parse_args()
 
 H = os.path.abspath(A.hist)
@@ -137,7 +138,7 @@ def quadro(q):
 
 if __name__ == '__main__':
     som = ['-i', H + '/som/mix.wav']
-    vf = 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.65:5:5:0.0,scale=out_color_matrix=bt709:out_range=tv' if W_ < 1080 else 'scale=out_color_matrix=bt709:out_range=tv'
+    vf = 'scale=1080:1920:flags=lanczos,unsharp=5:5:0.65:5:5:0.0,scale=out_color_matrix=bt709:out_range=tv' if (W_ < 1080 and not A.previa) else 'scale=out_color_matrix=bt709:out_range=tv'
     c = ['ffmpeg', '-y', '-loglevel', 'error', '-threads', '0', '-f', 'rawvideo', '-pix_fmt', 'bgr24',
          '-s', f'{W_}x{H_}', '-r', '30', '-i', '-'] + som + [
          '-c:v', 'libx264', '-preset', 'medium', '-crf', str(A.crf), '-pix_fmt', 'yuv420p',
