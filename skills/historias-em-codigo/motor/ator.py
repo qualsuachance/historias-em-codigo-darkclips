@@ -47,6 +47,23 @@ class Mat:
         s.P=np.array(P,float); s.U=U; s.q=q; s.p0,s.z,f=proj(q,P); a,za,_=proj(q,s.P+[0,0,U]); C,R,_=cam(q); s.D=f*U/max(s.z,.05); up=(a-s.p0) if za>.1 else np.array([0,-s.D]); r=R[:,0]; b,_,_=proj(q,s.P+r*U); ri=b-s.p0; s.M=np.array([[ri[0],-up[0]],[ri[1],-up[1]]]); s.I=np.linalg.inv(s.M+np.eye(2)*1e-9); s.dir=np.array([r[0],r[1],0]); s.dir/=np.linalg.norm(s.dir)+1e-9; s.ok=s.z>.35
     def loc(s,W): p,z,_=proj(s.q,W); return s.I@(p-s.p0)
     def tela(s,p): return s.M@np.array(p,float)+s.p0
+class MatParede:
+    """folha COLADA num plano do mundo (parede, cavalete, placa, lousa) em vez de virada para a camera.
+    P = centro da base da folha; h = altura (m); ex = direcao horizontal da folha no mundo. x local = ex, y local para baixo = -z.
+    A oclusao usa a profundidade do PLANO pixel a pixel (sprite le .pl), entao a folha nao some pela metade em camera obliqua."""
+    def __init__(s,q,P,U=1.0,h=1.0,ex=(1.,0.,0.)):
+        s.P=np.array(P,float); s.U=U; s.q=q; ex=np.array(ex,float); ex/=np.linalg.norm(ex)+1e-9
+        Pc=s.P+[0,0,h/2]; pc,zc,f=proj(q,Pc); e_=.05; a,_,_=proj(q,Pc+[0,0,e_]); b,_,_=proj(q,Pc+ex*e_)
+        ri=(b-pc)/e_*U; up=(a-pc)/e_*U; s.M=np.array([[ri[0],-up[0]],[ri[1],-up[1]]]); s.I=np.linalg.inv(s.M+np.eye(2)*1e-9)
+        s.p0=pc-s.M@np.array([0.,-h/2/U]); s.z=zc; s.D=f*U/max(zc,.05); s.dir=np.array([ex[0],ex[1],0.]); s.ok=zc>.35
+        n=np.cross(ex,[0.,0.,1.]); s.pl=(Pc,n/(np.linalg.norm(n)+1e-9))
+    def loc(s,W): p,z,_=proj(s.q,W); return s.I@(p-s.p0)
+    def tela(s,p): return s.M@np.array(p,float)+s.p0
+def z_plano(q,pl,X0,Y0,X1,Y1,e):
+    """profundidade (eixo da camera) do plano pl=(ponto,normal) em cada pixel da regiao"""
+    C,R,f=cam(q); Pp,n=pl; yy,xx=np.mgrid[Y0:Y1,X0:X1].astype(np.float32); u=(xx/e-540)/f; v=(yy/e-960)/f
+    nr=n@R; den=nr[0]*u+nr[1]*v+nr[2]; num=float(n@(Pp-C)); den=np.where(np.abs(den)<1e-5,1e-5,den); t=num/den
+    return np.where(t>0,t,1e6).astype(np.float32)
 def sprite(Q,q,P,U,fn,box=(-1.7,1.7,-4.0,.35),sombra=.50,chao=None,prof=True,vol=True,alfa=1.,luz=None,mat=None,ks=.42,kr=.34,frente=0.,brilho=1.0,embaca=0.,pes=None):
     """desenha fn(canvas) (unidade local, origem no pe, y para baixo) com volume, sombra e oclusao"""
     m=mat or Mat(q,P,U)
@@ -85,7 +102,10 @@ def sprite(Q,q,P,U,fn,box=(-1.7,1.7,-4.0,.35),sombra=.50,chao=None,prof=True,vol
         def lado(k,sg): b=cv2.GaussianBlur(al,(0,0),max(.6,sg*d),borderType=cv2.BORDER_REPLICATE); return al*np.clip(1-cv2.warpAffine(b,np.float32([[1,0,-ux*k*d],[0,1,-uy*k*d]]),(int(w),int(h)),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT),0,1)
         largo=np.clip(cv2.GaussianBlur(al,(0,0),.10*d+.4)*2.2-.75,0,1); es=lado(-.17,.105)**1.25*ks; cl=lado(.050,.030)**1.6*kr*largo; co=co*(1-es[...,None]*(1-rgb(T.get('esc','#7A5C9C')))); co=co+(al[...,None]-co)*cl[...,None]*rgb(T.get('luz','#FFE6B8')); co=co*(np.array(T.get('amb',(1,1,1)),np.float32)*brilho)
     sx0,sy0=max(0,-X0),max(0,-Y0); dx0,dy0=max(0,X0),max(0,Y0); dx1,dy1=min(Q.W,X1),min(Q.H,Y1); al=al[sy0:sy0+dy1-dy0,sx0:sx0+dx1-dx0]; co=co[sy0:sy0+dy1-dy0,sx0:sx0+dx1-dx0]; f=alfa
-    if prof and CTX.get('z') is not None: Z=CTX['z'][dy0:dy1,dx0:dx1]; o=np.clip((Z-(m.z-.10-frente))/.06,0,1); al=al*o; co=co*o[...,None]
+    if prof and CTX.get('z') is not None:
+        Z=CTX['z'][dy0:dy1,dx0:dx1]; pl=getattr(m,'pl',None)
+        zr=(z_plano(q,pl,dx0,dy0,dx1,dy1,e)-.035-frente) if pl is not None else (m.z-.10-frente)
+        o=np.clip((Z-zr)/.04,0,1) if pl is not None else np.clip((Z-zr)/.06,0,1); al=al*o; co=co*o[...,None]
     Q.a[dy0:dy1,dx0:dx1]=Q.a[dy0:dy1,dx0:dx1]*(1-al[...,None]*f)+co*f
     if Q.top is not None: Q.top[dy0:dy1,dx0:dx1]*=1-al[...,None]*f
     if Q.zf is not None: v=Q.zf[dy0:dy1,dx0:dx1]; v[al*f>.4]=max(m.z-frente*.5,.1)
